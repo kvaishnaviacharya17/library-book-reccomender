@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560">
+<rect width="420" height="560" rx="18" fill="#4C326F"/>
+<path d="M0 370 Q130 300 250 380 T420 350 L420 560 L0 560Z" fill="#C3A6F2" opacity=".95"/>
+<path d="M0 420 Q120 350 240 430 T420 400" fill="none" stroke="#F1EAFE" stroke-width="9" opacity=".65"/>
+<circle cx="330" cy="95" r="55" fill="#C3A6F2" opacity=".24"/>
+<text x="34" y="62" fill="#F1EAFE" font-family="Arial,sans-serif" font-size="19" font-weight="bold" letter-spacing="3">C# PROGRAMMING</text>
+<text x="34" y="175" fill="white" font-family="Georgia,serif" font-size="34" font-weight="bold">C# Player&#x27;s Guide</text>
+<text x="34" y="220" fill="white" font-family="Georgia,serif" font-size="25"></text>
+<g transform="translate(42 275)" fill="none" stroke="#F1EAFE" stroke-width="8" opacity=".9">
+<rect x="0" y="0" width="95" height="70" rx="8"/>
+<path d="M18 20h58M18 38h58M18 56h38"/>
+<path d="M120 8l40 32-40 32-40-32z" opacity=".65"/>
+</g>
+<text x="34" y="505" fill="white" font-family="Arial,sans-serif" font-size="19">RB Whitaker</text>
+<text x="34" y="535" fill="#F1EAFE" font-family="Arial,sans-serif" font-size="13">SAMPLE COVER ART</text>
+</svg>

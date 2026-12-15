@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommended Books</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4ff;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        h1 {
+            color: darkblue;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: darkblue;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: royalblue;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 22px;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .book {
+            background: rgb(224, 116, 116);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        .book img {
+            width: 140px;
+            height: 190px;
+            object-fit: contain;
+        }
+
+        .book h3 {
+            color: darkblue;
+            font-size: 16px;
+        }
+
+        .book p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .no-cover {
+            width: 140px;
+            height: 190px;
+            margin: auto;
+            background: #e1e8ff;
+            color: darkblue;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">Recommended Books</h1>
+
+    <button onclick="goBack()">Back to Subjects</button>
+
+    <div class="container" id="books"></div>
+
+    <script>
+
+        const bookData = {
+
+            "Java": {
+                prefix: "java",
+                titles: [
+                    "Head First Java",
+                    "Java: The Complete Reference",
+                    "Effective Java",
+                    "Core Java"
+                ]
+            },
+
+            "Python": {
+                prefix: "python",
+                titles: [
+                    "Python Crash Course",
+                    "Learning Python",
+                    "Automate the Boring Stuff with Python",
+                    "Think Python"
+                ]
+            },
+
+            "DBMS": {
+                prefix: "dbms",
+                titles: [
+                    "Database System Concepts",
+                    "Fundamentals of Database Systems",
+                    "Database Management Systems",
+                    "An Introduction to Database Systems"
+                ]
+            },
+
+            "Networking": {
+                prefix: "networking",
+                titles: [
+                    "Computer Networking",
+                    "Data Communications",
+                    "Network Security",
+                    "Computer Networks"
+                ]
+            },
+
+            "Web Design": {
+                prefix: "html",
+                titles: [
+                    "HTML and CSS",
+                    "Learning Web Design",
+                    "HTML5 and CSS3",
+                    "Web Design Basics"
+                ]
+            },
+
+            "C Programming": {
+                prefix: "c",
+                titles: [
+                    "The C Programming Language",
+                    "Let Us C",
+                    "Programming in ANSI C",
+                    "C Programming Absolute Beginner's Guide"
+                ]
+            },
+
+            "Operating System": {
+                prefix: "os",
+                titles: [
+                    "Operating Systems: Three Easy Pieces",
+                    "Modern Operating Systems",
+                    "Operating System Concepts",
+                    "Operating Systems"
+                ]
+            },
+
+            "Data Structures": {
+                prefix: "ds",
+                titles: [
+                    "Data Structures and Algorithms",
+                    "Introduction to Algorithms",
+                    "Data Structures Using C",
+                    "Fundamentals of Data Structures"
+                ]
+            },
+
+            "Artificial Intelligence": {
+                prefix: "ml",
+                titles: [
+                    "Artificial Intelligence",
+                    "Machine Learning",
+                    "Deep Learning",
+                    "Hands-On Machine Learning"
+                ]
+            },
+
+            "Software Engineering": {
+                prefix: "se",
+                titles: [
+                    "Software Engineering",
+                    "Software Engineering: A Practitioner's Approach",
+                    "Clean Code",
+                    "The Pragmatic Programmer"
+                ]
+            }
+
+        };
+
+        const params = new URLSearchParams(
+            window.location.search
+        );
+
+        const subject = params.get("subject");
+
+        const heading = document.getElementById("heading");
+        const container = document.getElementById("books");
+
+        function showBooks() {
+
+            if (!subject || !bookData[subject]) {
+                heading.textContent = "Subject Not Selected";
+                container.textContent = "Please select a subject first.";
+                return;
+            }
+
+            heading.textContent = "Books for " + subject;
+
+            const selectedBooks = bookData[subject];
+
+            selectedBooks.titles.forEach((title, index) => {
+
+                const card = document.createElement("div");
+                card.className = "book";
+
+                if (selectedBooks.prefix) {
+
+                    const image = document.createElement("img");
+
+                    image.src =
+                        "../static/covers/" +
+                        selectedBooks.prefix +
+                        "_" + (index + 1) + ".svg";
+
+                    image.alt = title;
+
+                    image.onerror = function() {
+                        const placeholder = document.createElement("div");
+                        placeholder.className = "no-cover";
+                        placeholder.textContent = "Book Cover";
+                        this.replaceWith(placeholder);
+                    };
+
+                    card.appendChild(image);
+
+                } else {
+
+                    const placeholder = document.createElement("div");
+                    placeholder.className = "no-cover";
+                    placeholder.textContent = "Book Cover";
+                    card.appendChild(placeholder);
+
+                }
+
+                const name = document.createElement("h3");
+                name.textContent = title;
+
+                const number = document.createElement("p");
+                number.textContent =
+                    "Recommended Book " + (index + 1);
+
+                card.appendChild(name);
+                card.appendChild(number);
+
+                container.appendChild(card);
+
+            });
+
+        }
+
+        function goBack() {
+            window.location.href = "subjects.html";
+        }
+
+        showBooks();
+
+    </script>
+
+</body>
+</html>
